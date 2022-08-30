@@ -42,24 +42,45 @@ public class 汉诺塔问题 {
      * 思路：
      * n = 1 时，直接把盘子从 A 移到 C；
      * n > 1 时，
-     * 先把上面 n - 1 个盘子从 A 移到 B（子问题，递归）；
-     * 再将最大的盘子从 A 移到 C；
-     * 再将 B 上 n - 1 个盘子从 B 移到 C（子问题，递归）。
+     *      先把上面 n - 1 个盘子从 A 移到 B（子问题，递归）
+     *      再将最大的盘子从 A 移到 C；
+     *      再将 B 上 n - 1 个盘子从 B 移到 C（子问题，递归）
+     *
+     * 感受：
+     *    当1个时候，直接移到C
+     *    当2个时候，[2，1] 1先到b，然后2到c，然后1到c    c为工具柱子
+     *    当3个时候，[3,2,1]
+     *      1先到c，然后2到b，然后1到b   【上面 n - 1 个盘子从 A 移到 B（子问题，递归）】 这里c为工具盘
+     *      然后3到c，                 【再将最大的盘子从 A 移到 C】
+     *      然后1到a，然后2到c，然后1到c 【再将 B 上 n - 1 个盘子从 B 移到 C（子问题，递归）】  这里a为工具盘
+     *
+     * 参考视频：
+     * 木子喵neko：https://www.bilibili.com/video/BV1SP4y137E9
+     * 正月点灯笼：https://www.bilibili.com/video/BV1dx411S7sY
+     * 会秃头的法学僧：https://www.bilibili.com/video/BV13U4y1Y77w
      */
     public void hanota(List<Integer> aList, List<Integer> bList, List<Integer> cList) {
-        if (CollUtil.isEmpty(aList)) {
-            return;
+        int n = aList.size();
+        move(n, aList, bList, cList);
+    }
+
+    /**
+     * 移到圆盘从a到c
+     * @param n 移到n个圆盘
+     * @param aList 起始
+     * @param bList 工具
+     * @param cList 目标
+     */
+    public void move(int n, List<Integer> aList, List<Integer> bList, List<Integer> cList) {
+        if (n == 1) {
+            cList.add(aList.remove(0));
         }
-
-        Integer one = aList.get(0);
-
-        bList = aList.subList(1, -1);
-
-        cList.add(one);
-
-        aList = bList;
-
-        hanota(aList, bList, cList);
+        // c为工具盘
+        move(n - 1, aList, cList, bList);
+        // 将最大的盘子从a到c
+        cList.add(aList.get(0));
+        // a为工具盘
+        move(n - 1, bList, aList, cList);
     }
 
 }
